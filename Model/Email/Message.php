@@ -113,7 +113,7 @@ class Message extends \Magento\Framework\Mail\Message implements MailMessageInte
      */
     private function createMimeFromString(string $body, string $messageType): SymfonyMessage
     {
-        if ($messageType == MimeInterface::TYPE_HTML) {
+        if ($messageType === MimeInterface::TYPE_HTML) {
             $part = new TextPart($body, $this->charset, 'html', MimeInterface::ENCODING_QUOTED_PRINTABLE);
             $part->setDisposition('inline');
             return new SymfonyMessage(null, $part);

@@ -23,7 +23,7 @@ abstract class AbstractSource implements OptionSourceInterface
      */
     public function toOptionArray()
     {
-        $options[] = ['label' => '', 'value' => ''];
+        $options = [['label' => '', 'value' => '']];
         $availableOptions = $this->getAvailable();
         foreach ($availableOptions as $key => $value) {
             $options[] = [
