@@ -4,16 +4,6 @@
  * See LICENSE for license details.
  */
 
-// Stub for Magento generated collection factory class (does not exist in vendor)
-namespace Eadesigndev\Pdfgenerator\Model\ResourceModel\Pdfgenerator {
-    if (!class_exists(\Eadesigndev\Pdfgenerator\Model\ResourceModel\Pdfgenerator\CollectionFactory::class)) {
-        class CollectionFactory
-        {
-            public function create(array $data = []) {}
-        }
-    }
-}
-
 namespace Eadesigndev\Pdfgenerator\Test\Unit\Helper {
 
     use Eadesigndev\Pdfgenerator\Helper\Data as DataHelper;
@@ -56,6 +46,21 @@ namespace Eadesigndev\Pdfgenerator\Test\Unit\Helper {
          * @var DataHelper
          */
         private $subject;
+
+        public static function setUpBeforeClass(): void
+        {
+            // Magento generated collection factory class does not exist in vendor
+            if (!class_exists(PdfGeneratorCollectionFactory::class)) {
+                class_alias(
+                    (new class {
+                        public function create()
+                        {
+                        }
+                    })::class,
+                    PdfGeneratorCollectionFactory::class
+                );
+            }
+        }
 
         public function setUp(): void
         {
