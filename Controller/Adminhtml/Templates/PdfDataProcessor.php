@@ -29,7 +29,7 @@ class PdfDataProcessor extends PostDataProcessor
         ];
 
         foreach ($data as $field => $value) {
-            if (in_array($field, array_keys($requiredFields)) && $value == '') {
+            if (array_key_exists($field, $requiredFields) && in_array($value, ['', null, false], true)) {
                 $this->messageManager->addErrorMessage(
                     __('To apply changes you should fill in hidden required "%1" field', $requiredFields[$field])
                 );
